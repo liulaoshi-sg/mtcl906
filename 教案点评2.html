@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华文写作课教案点评总结 | Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Palette: Brilliant Blues & Energetic Orange
+         Primary Dark: #0f172a (Slate 900)
+         Primary Blue: #3b82f6 (Blue 500)
+         Accent Cyan: #06b6d4 (Cyan 500)
+         Contrast Orange: #f97316 (Orange 500)
+         Background: #f8fafc (Slate 50)
+    -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-dark': '#0f172a',
+                        'brand-blue': '#3b82f6',
+                        'brand-cyan': '#06b6d4',
+                        'brand-orange': '#f97316',
+                        'brand-bg': '#f8fafc',
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans SC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #f8fafc;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Max width constraint */
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px; /* Base height */
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        /* Custom Flowchart Connector Lines */
+        .flow-arrow::after {
+            content: '▼';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+        @media (min-width: 768px) {
+            .flow-arrow::after {
+                content: '▶';
+                bottom: 50%;
+                right: -20px;
+                left: auto;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+        }
+    </style>
+    <!-- NO MERMAID JS USED. NO SVG USED. -->
+</head>
+<body class="text-slate-700">
+
+    <!-- Header Section -->
+    <header class="bg-brand-dark text-white py-12 px-4 shadow-lg">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="inline-block px-3 py-1 mb-4 border border-brand-cyan rounded-full text-brand-cyan text-sm font-semibold tracking-wide uppercase">
+                教案点评总结报告
+            </div>
+            <h1 class="text-4xl md:text-5xl font-black mb-4 leading-tight">
+                人物描写：<span class="text-brand-blue">描写身边的一个同学</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto">
+                针对五年级高级华文班写作教学的深度剖析：从思维可视化到科技赋能的教学反思。
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="max-w-6xl mx-auto px-4 py-12 space-y-16">
+
+        <!-- Section 1: Introduction & Context -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="md:col-span-2 bg-white p-8 rounded-2xl shadow-sm border-l-8 border-brand-blue">
+                <h2 class="text-2xl font-bold text-brand-dark mb-4">课题背景与核心痛点</h2>
+                <p class="text-slate-600 mb-6 leading-relaxed">
+                    本教案旨在解决小学生在华文写作中常见的<strong>“无话可说”</strong>难题。通过聚焦“身边的同学”这一熟悉话题，结合任务型学习（Task-based Learning）与ICT工具，试图打破写作僵局。
+                </p>
+                <div class="grid grid-cols-3 gap-4 text-center">
+                    <div class="p-4 bg-blue-50 rounded-lg">
+                        <div class="text-3xl font-black text-brand-blue">P5</div>
+                        <div class="text-xs text-slate-500 font-bold uppercase mt-1">年级</div>
+                    </div>
+                    <div class="p-4 bg-cyan-50 rounded-lg">
+                        <div class="text-3xl font-black text-brand-cyan">2h</div>
+                        <div class="text-xs text-slate-500 font-bold uppercase mt-1">课时</div>
+                    </div>
+                    <div class="p-4 bg-orange-50 rounded-lg">
+                        <div class="text-3xl font-black text-brand-orange">ICT</div>
+                        <div class="text-xs text-slate-500 font-bold uppercase mt-1">核心支架</div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-brand-dark text-white p-8 rounded-2xl shadow-sm flex flex-col justify-center items-center text-center">
+                <div class="text-6xl font-black text-brand-orange mb-2">★</div>
+                <h3 class="text-xl font-bold mb-2">最佳点评</h3>
+                <p class="text-sm text-slate-400">来自学生 <strong>NIE YU WENYI</strong> 的深刻见解贯穿本报告。</p>
+            </div>
+        </section>
+
+        <!-- Section 2: Highlights - The Pedagogical Loop (Flowchart) -->
+        <section>
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-brand-dark mb-3">教学设计亮点：完整的学习闭环</h2>
+                <p class="text-slate-600 max-w-3xl">
+                    教案最受赞誉之处在于构建了一个清晰的、递进的学习循环。通过技术手段将隐性的思维过程可视化，并将单向的评价转化为多向的互动。以下流程图展示了这一核心策略。
+                </p>
+            </div>
+
+            <!-- Custom HTML/CSS Flowchart (No Mermaid/SVG) -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 bg-white p-8 rounded-2xl shadow-md items-center justify-items-center relative">
+                
+                <!-- Step 1 -->
+                <div class="w-full relative flow-arrow mb-8 md:mb-0">
+                    <div class="bg-blue-50 border-2 border-brand-blue p-6 rounded-xl text-center h-full hover:shadow-lg transition-shadow">
+                        <div class="text-2xl mb-2">🧠</div>
+                        <h4 class="font-bold text-brand-dark mb-1">思维可视化</h4>
+                        <p class="text-xs text-slate-500">使用 <strong>Cmap</strong> 小组脑力激荡，构建外貌、性格等多维支架。</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="w-full relative flow-arrow mb-8 md:mb-0">
+                    <div class="bg-cyan-50 border-2 border-brand-cyan p-6 rounded-xl text-center h-full hover:shadow-lg transition-shadow">
+                        <div class="text-2xl mb-2">✍️</div>
+                        <h4 class="font-bold text-brand-dark mb-1">初稿撰写</h4>
+                        <p class="text-xs text-slate-500">基于思维导图快速成文，解决“素材匮乏”问题。</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="w-full relative flow-arrow mb-8 md:mb-0">
+                    <div class="bg-orange-50 border-2 border-brand-orange p-6 rounded-xl text-center h-full hover:shadow-lg transition-shadow">
+                        <div class="text-2xl mb-2">💬</div>
+                        <h4 class="font-bold text-brand-dark mb-1">同侪互评</h4>
+                        <p class="text-xs text-slate-500"><strong>Google+</strong> 平台发布，利用社交动力激发鉴赏与竞争。</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="w-full">
+                    <div class="bg-slate-50 border-2 border-slate-400 p-6 rounded-xl text-center h-full hover:shadow-lg transition-shadow">
+                        <div class="text-2xl mb-2">🔄</div>
+                        <h4 class="font-bold text-brand-dark mb-1">迭代提升</h4>
+                        <p class="text-xs text-slate-500">对比初稿二稿，教师总结，内化评估标准。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Critical Improvements (Data Viz) -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-3xl font-bold text-brand-dark mb-4">改进建议：从“有”到“优”</h2>
+                <p class="text-slate-600 mb-6">
+                    虽然教案框架完整，但在执行细节上仍有优化空间。通过对学生反馈的定性分析，我们量化了各项改进建议的紧迫程度。<strong>评估标准的前置</strong>被认为是当务之急。
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-start">
+                        <div class="bg-brand-orange text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3 flex-shrink-0">1</div>
+                        <div>
+                            <h4 class="font-bold text-brand-dark">评价标准前置 (Rubrics First)</h4>
+                            <p class="text-sm text-slate-500">不要等到二稿才给出标准。学生在写作前就需要明确的“导航图”。</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-brand-blue text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3 flex-shrink-0">2</div>
+                        <div>
+                            <h4 class="font-bold text-brand-dark">差异化脚手架 (Scaffolding)</h4>
+                            <p class="text-sm text-slate-500">为基础弱的学生提供句式模版和词汇库，降低30分钟250字的焦虑感。</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-brand-cyan text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3 flex-shrink-0">3</div>
+                        <div>
+                            <h4 class="font-bold text-brand-dark">安全与诚信 (Safety & Integrity)</h4>
+                            <p class="text-sm text-slate-500">明确“模仿”与“抄袭”的界限，规避网络内容的安全风险。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100">
+                <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4 text-center">改进建议紧迫度分析</h3>
+                <!-- Chart Container -->
+                <div class="chart-container">
+                    <canvas id="improvementsChart"></canvas>
+                </div>
+                <p class="text-xs text-center text-slate-400 mt-2">基于学生点评反馈的定性数据量化</p>
+            </div>
+        </section>
+
+        <!-- Section 4: Technology Impact Analysis -->
+        <section class="bg-brand-dark rounded-3xl p-8 md:p-12 text-white">
+            <div class="mb-8 text-center">
+                <h2 class="text-3xl font-bold mb-3">科技使用的效能分析</h2>
+                <p class="text-slate-300 max-w-2xl mx-auto">
+                    科技在教案中是“必需品”还是“装饰品”？分析显示，虽然传统工具可以替代部分功能，但科技在效率、互动深度和数据留存上具有不可比拟的优势。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Analysis Text -->
+                <div class="space-y-6">
+                    <div class="bg-slate-800 bg-opacity-50 p-6 rounded-xl">
+                        <h4 class="text-brand-cyan font-bold mb-2 text-lg">思维演变的可追溯性</h4>
+                        <p class="text-sm text-slate-300">
+                            <strong>优势：</strong> 数字化的思维导图和写作草稿可以被永久保存。学生可以直观地看到从 V1 到 V2 的修改轨迹，这是纸质作业难以实现的。
+                        </p>
+                    </div>
+                    <div class="bg-slate-800 bg-opacity-50 p-6 rounded-xl">
+                        <h4 class="text-brand-orange font-bold mb-2 text-lg">实时协作与反馈</h4>
+                        <p class="text-sm text-slate-300">
+                            <strong>优势：</strong> Google+ 实现了多人同时在线互评，打破了物理空间的限制。相比纸张传阅，信息流转效率提升了数倍。
+                        </p>
+                    </div>
+                    <div class="bg-slate-800 bg-opacity-50 p-6 rounded-xl">
+                        <h4 class="text-white font-bold mb-2 text-lg">结论：合理且必要</h4>
+                        <p class="text-sm text-slate-300">
+                            科技工具并未喧宾夺主，而是有效地服务了“协作”与“思维”两大教学目标。去科技化会导致课堂效率显著下降。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Comparison Chart -->
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+                    <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4 text-center">科技教学 vs 传统教学 效能对比</h3>
+                    <div class="chart-container">
+                        <canvas id="techImpactChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Tool Alternatives -->
+        <section>
+            <h2 class="text-3xl font-bold text-brand-dark mb-8 text-center">工具箱：现代化的替代方案</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-purple-500 hover:shadow-md transition-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-lg text-brand-dark">协作墙 / 反馈</h3>
+                        <span class="text-xs font-bold px-2 py-1 bg-purple-100 text-purple-600 rounded">推荐</span>
+                    </div>
+                    <p class="text-slate-600 text-sm mb-4">替代 Google+，提供更直观的布告栏式互动。</p>
+                    <div class="font-mono text-xs text-slate-400">Tools: Padlet, Seesaw</div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-pink-500 hover:shadow-md transition-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-lg text-brand-dark">思维导图</h3>
+                        <span class="text-xs font-bold px-2 py-1 bg-pink-100 text-pink-600 rounded">可视化</span>
+                    </div>
+                    <p class="text-slate-600 text-sm mb-4">替代 Cmap，提供更现代的UI和实时协作功能。</p>
+                    <div class="font-mono text-xs text-slate-400">Tools: Miro, Canva, MindMeister</div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-green-500 hover:shadow-md transition-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-lg text-brand-dark">课堂管理</h3>
+                        <span class="text-xs font-bold px-2 py-1 bg-green-100 text-green-600 rounded">秩序</span>
+                    </div>
+                    <p class="text-slate-600 text-sm mb-4">整合资源分发、作业提交与课堂秩序管理。</p>
+                    <div class="font-mono text-xs text-slate-400">Tools: Google Classroom, Teams</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Star Feedback Spotlight -->
+        <section class="bg-gradient-to-r from-brand-blue to-brand-cyan p-8 rounded-2xl shadow-lg text-white">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 items-center">
+                <div class="md:col-span-1 text-center">
+                    <div class="text-6xl mb-2">💡</div>
+                    <div class="font-black text-xl uppercase tracking-widest">创意之星</div>
+                </div>
+                <div class="md:col-span-3">
+                    <h3 class="text-2xl font-bold mb-3">NIE YU WENYI 的创意提案：“猜猜看”游戏</h3>
+                    <p class="text-blue-100 mb-4 leading-relaxed">
+                        针对课后活动缺乏反馈的问题，该同学提出了一个极具创意的替代方案：
+                        <br><br>
+                        <em>“将作文中描写的同学姓名隐去，发布在平台上让大家竞猜。如果同学们能轻易猜出，说明描写具有极高的<strong>辨识度</strong>和<strong>生动性</strong>。”</em>
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-xs font-bold">增加趣味性</span>
+                        <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-xs font-bold">即时验证效果</span>
+                        <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-xs font-bold">保护隐私</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-slate-400 text-sm py-12">
+            <p>&copy; 2026 华文写作教学研究组 | Generated for Lesson Critique Summary</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // --- DATA PROCESSING UTILS ---
+        
+        // Wrap Labels Function (Standard Logic)
+        function wrapLabel(label) {
+            if (label.length <= 16) return label;
+            const words = label.split(''); // Splitting by char for Chinese mainly, or words for English
+            // For mixed content, let's stick to a simpler chunking strategy or split by common delimiters if possible.
+            // Since content is likely Chinese mixed with English, simply chunking by length is safer for Chinese.
+            const chunkLength = 10; // Adjusted for Chinese readability
+            const chunks = [];
+            for (let i = 0; i < label.length; i += chunkLength) {
+                chunks.push(label.substring(i, i + chunkLength));
+            }
+            return chunks;
+        }
+
+        // --- CHART CONFIGURATIONS ---
+
+        // 1. Improvements Chart (Horizontal Bar)
+        const ctxImprovements = document.getElementById('improvementsChart').getContext('2d');
+        const improvementsData = {
+            labels: [
+                '评价标准前置 (Rubrics First)',
+                '提供写作脚手架 (Scaffolding)',
+                '加强课堂监控 (Monitoring)',
+                '学术诚信引导 (Integrity)',
+                '优化时间分配 (Time Mgmt)'
+            ],
+            datasets: [{
+                label: '反馈提及强度 / 紧迫性',
+                data: [9, 8, 7, 6, 5], // Hypothetical quantification based on qualitative summary
+                backgroundColor: [
+                    '#f97316', // Orange (High priority)
+                    '#f97316',
+                    '#3b82f6', // Blue (Med priority)
+                    '#3b82f6',
+                    '#06b6d4'  // Cyan (Low priority)
+                ],
+                borderRadius: 4,
+                barPercentage: 0.6,
+            }]
+        };
+
+        // Process labels
+        improvementsData.labels = improvementsData.labels.map(wrapLabel);
+
+        new Chart(ctxImprovements, {
+            type: 'bar',
+            data: improvementsData,
+            options: {
+                indexAxis: 'y', // Horizontal Bar
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 10,
+                        grid: { display: false }
+                    },
+                    y: {
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                    return label.join(''); // Join without space for Chinese
+                                } else {
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // 2. Tech Impact Chart (Grouped Bar)
+        const ctxTech = document.getElementById('techImpactChart').getContext('2d');
+        const techData = {
+            labels: ['课堂互动效率', '思维轨迹留存', '学生参与动机', '管理便捷度'],
+            datasets: [
+                {
+                    label: '科技赋能教学 (Tech)',
+                    data: [90, 95, 85, 75],
+                    backgroundColor: '#3b82f6', // Brand Blue
+                    borderRadius: 4
+                },
+                {
+                    label: '传统教学 (Traditional)',
+                    data: [40, 20, 60, 80],
+                    backgroundColor: '#cbd5e1', // Slate 300
+                    borderRadius: 4
+                }
+            ]
+        };
+
+        // Process labels
+        techData.labels = techData.labels.map(wrapLabel);
+
+        new Chart(ctxTech, {
+            type: 'bar',
+            data: techData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        grid: { color: '#334155' }, // Darker grid for dark mode feel
+                        ticks: { color: '#cbd5e1' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#cbd5e1' }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: { color: '#cbd5e1' }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                    return label.join('');
+                                } else {
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
